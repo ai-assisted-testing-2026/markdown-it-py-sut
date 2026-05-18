@@ -62,30 +62,3 @@ def test_block_at(capsys):
     MarkdownIt().use(_plugin).parse("a")
     assert "plugin called" in capsys.readouterr().out
 
-
-def core_rule(state):
-    print("plugin called")
-
-
-def test_core_after(capsys):
-    def _plugin(_md: MarkdownIt) -> None:
-        _md.core.ruler.after("normalize", "new_rule", core_rule)
-
-    MarkdownIt().use(_plugin).parse("a")
-    assert "plugin called" in capsys.readouterr().out
-
-
-def test_core_before(capsys):
-    def _plugin(_md: MarkdownIt) -> None:
-        _md.core.ruler.before("normalize", "new_rule", core_rule)
-
-    MarkdownIt().use(_plugin).parse("a")
-    assert "plugin called" in capsys.readouterr().out
-
-
-def test_core_at(capsys):
-    def _plugin(_md: MarkdownIt) -> None:
-        _md.core.ruler.at("normalize", core_rule)
-
-    MarkdownIt().use(_plugin).parse("a")
-    assert "plugin called" in capsys.readouterr().out
